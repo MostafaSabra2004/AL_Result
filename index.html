@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتيجة المستوى الرفيع 2025/2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 30% 60%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 60% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 750px;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .header .logo {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #f9d423, #ff4e50, #f9d423);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    margin-bottom: 6px;
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  .header h2 {
+    font-size: 16px;
+    color: #a8b2d8;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  .header .year-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #f9d423, #f76228);
+    color: #1a1a2e;
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  /* Search Card */
+  .search-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 35px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .search-label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ccd6f6;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .input-group {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  #seatInput {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: 20px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 4px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  #seatInput::placeholder {
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    font-size: 16px;
+  }
+
+  #seatInput:focus {
+    border-color: #f9d423;
+    background: rgba(249,212,35,0.1);
+    box-shadow: 0 0 20px rgba(249,212,35,0.2);
+  }
+
+  .search-btn {
+    background: linear-gradient(135deg, #f9d423, #ff6b35);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: #1a1a2e;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(249,212,35,0.3);
+  }
+
+  .search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(249,212,35,0.4);
+  }
+
+  .search-btn:active { transform: translateY(0); }
+
+  /* Result Card */
+  .result-card {
+    display: none;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 25px;
+    animation: slideIn 0.5s ease;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .result-card.success {
+    background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.15));
+    border: 2px solid rgba(16,185,129,0.4);
+  }
+
+  .result-card.fail {
+    background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(185,28,28,0.15));
+    border: 2px solid rgba(239,68,68,0.4);
+  }
+
+  .result-card.not-found {
+    background: linear-gradient(135deg, rgba(107,114,128,0.2), rgba(75,85,99,0.15));
+    border: 2px solid rgba(107,114,128,0.4);
+  }
+
+  /* Result Header */
+  .result-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .result-emoji {
+    font-size: 64px;
+    margin-bottom: 10px;
+    animation: bounce 0.8s ease;
+  }
+
+  @keyframes bounce {
+    0%   { transform: scale(0); }
+    50%  { transform: scale(1.2); }
+    75%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  .result-status {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .result-status.success { color: #34d399; }
+  .result-status.fail { color: #f87171; }
+  .result-status.not-found { color: #9ca3af; }
+
+  /* Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .info-item {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.2s;
+  }
+
+  .info-item:hover { transform: scale(1.02); }
+  .info-item.full-width { grid-column: 1 / -1; }
+
+  .info-item .label {
+    font-size: 12px;
+    color: #8892b0;
+    margin-bottom: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-item .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ccd6f6;
+  }
+
+  .info-item .value.big {
+    font-size: 26px;
+    color: #f9d423;
+  }
+
+  /* Scores Bar */
+  .score-bar-wrap {
+    margin-top: 8px;
+  }
+
+  .score-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  .score-bar-fill.en { background: linear-gradient(90deg, #667eea, #764ba2); }
+  .score-bar-fill.l2 { background: linear-gradient(90deg, #f9d423, #ff6b35); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #4a5568;
+    font-size: 13px;
+  }
+
+  .footer span {
+    color: #667eea;
+    font-weight: 600;
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Hint */
+  .hint {
+    text-align: center;
+    color: #4a5568;
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #8892b0;
+  }
+
+  .stat-badge span { color: #f9d423; font-weight: 700; }
+
+  @media (max-width: 500px) {
+    .header h1 { font-size: 22px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .input-group { flex-direction: column; }
+    .search-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🎓</div>
+    <h1>نتيجة المستوى الرفيع</h1>
+    <h2>الثغر الرسمية للغات بنين</h2>
+    <div class="year-badge">العام الدراسي 2025 / 2026</div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-card">
+    <div class="search-label">🔍 أدخل رقم الجلوس للاستعلام عن النتيجة</div>
+    <div class="input-group">
+      <input type="number" id="seatInput" placeholder="مثال: 33001" maxlength="6"
+             onkeydown="if(event.key==='Enter') searchResult()" />
+      <button class="search-btn" onclick="searchResult()">🔎 بحث</button>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-status" id="resultStatus"></div>
+    </div>
+    <div class="info-grid" id="infoGrid"></div>
+  </div>
+
+  <div class="hint" id="hintText">ادخل رقم الجلوس واضغط بحث ✨</div>
+
+  <div class="footer">
+    إعداد: <span>Mr. Mostafa Sabra / 01224061995</span>
+  </div>
+
+</div>
+
+<script>
+const students = [{"seat":"33001","name":"ابانوب عطية سمير عطية","school":"الثغر الرسمية لغات بنين","english_al":47.5,"lang2":38,"result":"ناجح"},{"seat":"33002","name":"ابراهيم مصطفي ابراهيم محمد ثابت","school":"الثغر الرسمية لغات بنين","english_al":48.5,"lang2":38,"result":"ناجح"},{"seat":"33003","name":"ابراهيم وائل محمد علي محمد عطالله","school":"الثغر الرسمية لغات بنين","english_al":33.5,"lang2":31,"result":"ناجح"},{"seat":"33004","name":"احمد ابراهيم احمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":35.5,"result":"ناجح"},{"seat":"33005","name":"احمد ابراهيم حمدى امين","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":23,"result":"ناجح"},{"seat":"33006","name":"احمد ابراهيم محمد ابراهيم فرج","school":"الثغر الرسمية لغات بنين","english_al":18,"lang2":16,"result":"AL له دور ثان"},{"seat":"33007","name":"احمد ابو بكر احمد محمد","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":39,"result":"ناجح"},{"seat":"33008","name":"احمد اسلام احمد طنطاوي","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":21,"result":"ناجح"},{"seat":"33009","name":"احمد السيد احمد عبد الوهاب حامد","school":"الثغر الرسمية لغات بنين","english_al":48,"lang2":34.5,"result":"ناجح"},{"seat":"33010","name":"احمد تامر عبداللطيف محمد","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":18,"result":"ناجح"},{"seat":"33011","name":"احمد خالد احمد خليفة سالمان","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":33.5,"result":"ناجح"},{"seat":"33012","name":"احمد خالد احمد محمود محمد","school":"الثغر الرسمية لغات بنين","english_al":28,"lang2":13.5,"result":"له دور ثان فرنسي"},{"seat":"33013","name":"احمد خليل احمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":47.5,"lang2":32.5,"result":"ناجح"},{"seat":"33014","name":"احمد خميس صابر خلف السيد","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":36.5,"result":"ناجح"},{"seat":"33015","name":"احمد رامى احمد محمد عبد الجواد","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":27.5,"result":"ناجح"},{"seat":"33016","name":"احمد سامح ابراهيم غريب ابو طالب","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":30.5,"result":"ناجح"},{"seat":"33017","name":"احمد طه حسن ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":34,"lang2":29,"result":"ناجح"},{"seat":"33018","name":"احمد عادل خليل مصطفى ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":33.5,"lang2":30,"result":"ناجح"},{"seat":"33019","name":"احمد عبد الله السيد الشربينى","school":"الثغر الرسمية لغات بنين","english_al":32.5,"lang2":25.5,"result":"ناجح"},{"seat":"33020","name":"احمد عصام سعيد محمد محمد صبرى","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":29,"result":"ناجح"},{"seat":"33021","name":"احمد عماد عبد العادل محمد عبده كامل","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":29,"result":"ناجح"},{"seat":"33022","name":"احمد ماجد عيسي ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":31.5,"result":"ناجح"},{"seat":"33023","name":"احمد محمد ابراهيم علي حسنين","school":"الثغر الرسمية لغات بنين","english_al":33,"lang2":28.5,"result":"ناجح"},{"seat":"33024","name":"احمد محمد احمد بكر","school":"الثغر الرسمية لغات بنين","english_al":40,"lang2":32,"result":"ناجح"},{"seat":"33025","name":"احمد محمد السيد علي عبد الحميد","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":37.5,"result":"ناجح"},{"seat":"33026","name":"احمد محمد خميس محمود على سيد احمد","school":"الثغر الرسمية لغات بنين","english_al":30.5,"lang2":33,"result":"ناجح"},{"seat":"33027","name":"احمد محمد محمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":36,"result":"ناجح"},{"seat":"33028","name":"احمد محمد محمود محمد بيرم","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":33,"result":"ناجح"},{"seat":"33029","name":"احمد محمود جلال محمود","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":33,"result":"ناجح"},{"seat":"33030","name":"احمد مصطفى احمد محمد","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":26.5,"result":"ناجح"},{"seat":"33031","name":"احمد وليد السيد احمد","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":33,"result":"ناجح"},{"seat":"33032","name":"احمد ياسر السيد احمد حسين","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":28,"result":"ناجح"},{"seat":"33033","name":"ادم احمد عادل محجوب على الحوفى","school":"الثغر الرسمية لغات بنين","english_al":40.5,"lang2":32.5,"result":"ناجح"},{"seat":"33034","name":"ادم احمد محمد نبيل","school":"الثغر الرسمية لغات بنين","english_al":35.5,"lang2":20,"result":"ناجح"},{"seat":"33035","name":"ادم علي محمد علي ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":35,"result":"ناجح"},{"seat":"33036","name":"ادم محمد السيد خليل احمد العدل","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":31.5,"result":"ناجح"},{"seat":"33037","name":"ادهم احمد فتحى عبدالحميد احمد صالح","school":"الثغر الرسمية لغات بنين","english_al":33.5,"lang2":27,"result":"ناجح"},{"seat":"33038","name":"ادهم جمال احمد على حسين النجار","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":27,"result":"ناجح"},{"seat":"33039","name":"ادهم شريف عثمان سلطان حلبي","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":22.5,"result":"ناجح"},{"seat":"33040","name":"ادهم طلحه جمال محمود","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":31,"result":"ناجح"},{"seat":"33041","name":"ادهم عيد محمد سالم","school":"الثغر الرسمية لغات بنين","english_al":27,"lang2":18.5,"result":"ناجح"},{"seat":"33042","name":"ادهم محمد ابراهيم يسرى","school":"الثغر الرسمية لغات بنين","english_al":28,"lang2":21.5,"result":"ناجح"},{"seat":"33043","name":"ادهم محمد حمدى محمد","school":"الثغر الرسمية لغات بنين","english_al":33.5,"lang2":24.5,"result":"ناجح"},{"seat":"33044","name":"ادهم محمد فاروق احمد","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":29,"result":"ناجح"},{"seat":"33045","name":"ادهم يوسف مختار يوسف الشافعي","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":27,"result":"ناجح"},{"seat":"33046","name":"اسامه حسنى على على مندور","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":26.5,"result":"ناجح"},{"seat":"33047","name":"استيفن نبيل ثابت حنا جرجس","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":31.5,"result":"ناجح"},{"seat":"33048","name":"اسلام احمد مصطفى متولى شلبى","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":27,"result":"ناجح"},{"seat":"33049","name":"اشرف احمد على عبد الحميد","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":22.5,"result":"ناجح"},{"seat":"33050","name":"اشرف عادل احمد مصطفي","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":27.5,"result":"ناجح"},{"seat":"33051","name":"الادهم احمد عبدالراضى محمد","school":"الثغر الرسمية لغات بنين","english_al":49,"lang2":22.5,"result":"ناجح"},{"seat":"33052","name":"اندرو عياد عوض جاد عبد الشهيد","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":38.5,"result":"ناجح"},{"seat":"33053","name":"انس مجدى رمضان على","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":38.5,"result":"ناجح"},{"seat":"33054","name":"انس محمد عبد الرحمن محمد","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":38.5,"result":"ناجح"},{"seat":"33055","name":"اياد باسم خليل فرج خليل","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":30,"result":"ناجح"},{"seat":"33056","name":"اياد شريف الدسوقي الدسوقي زهري","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":40,"result":"ناجح"},{"seat":"33057","name":"اياد عصام الدين محمد محمد الشريف","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":33.5,"result":"ناجح"},{"seat":"33058","name":"اياد محمد احمد محمد قطب","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":24,"result":"ناجح"},{"seat":"33059","name":"اياد محمد عبد اللطيف عبد اللطيف حسن","school":"الثغر الرسمية لغات بنين","english_al":35.5,"lang2":16.5,"result":"ناجح"},{"seat":"33060","name":"ايمن نادر عبدالوهاب محمد","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":21.5,"result":"ناجح"},{"seat":"33061","name":"بدر الدين احمد فهمى على","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":28,"result":"ناجح"},{"seat":"33062","name":"بدر محمد السيد محمد الشناوى","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":30.5,"result":"ناجح"},{"seat":"33063","name":"بيجاد تامر احمد مجدى","school":"الثغر الرسمية لغات بنين","english_al":48,"lang2":33.5,"result":"ناجح"},{"seat":"33064","name":"بيجاد طارق محمد جمال الدين احمد","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":21.5,"result":"ناجح"},{"seat":"33065","name":"بيشوى جوزيف ظريف عزمى","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":24,"result":"ناجح"},{"seat":"33066","name":"تيام كريم سامى عاطف","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":40,"result":"ناجح"},{"seat":"33067","name":"جاسر اشرف السيد احمد","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":25,"result":"ناجح"},{"seat":"33068","name":"جاسر ايهاب محمد وجدى عبد الوهاب احمد","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":38.5,"result":"ناجح"},{"seat":"33069","name":"جاسر حسن محمد على منصور","school":"الثغر الرسمية لغات بنين","english_al":40.5,"lang2":24,"result":"ناجح"},{"seat":"33070","name":"جمال محمد جمال ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":30.5,"result":"ناجح"},{"seat":"33071","name":"جورج نعيم فايز موسى جورجيوس","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":25,"result":"ناجح"},{"seat":"33072","name":"حازم احمد محمد عبدالمنعم","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":28.5,"result":"ناجح"},{"seat":"33073","name":"حسن رمضان طه سعد احمد بكر سودان","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":28.5,"result":"ناجح"},{"seat":"33074","name":"حسن محمد حسن محمد حسن عبداللطيف","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":35.5,"result":"ناجح"},{"seat":"33075","name":"حسن محمود حسن محمد محمد مرسى","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":36,"result":"ناجح"},{"seat":"33076","name":"حسين محمد حسين عباس خفاجى","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":36,"result":"ناجح"},{"seat":"33077","name":"حمدى محمد حمدي خليل المصرى","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":31.5,"result":"ناجح"},{"seat":"33078","name":"حمزه طارق محمد حسن","school":"الثغر الرسمية لغات بنين","english_al":35,"lang2":32,"result":"ناجح"},{"seat":"33079","name":"حمزه ياسر يوسف عبد الرحيم ديب","school":"الثغر الرسمية لغات بنين","english_al":49,"lang2":39,"result":"ناجح"},{"seat":"33080","name":"خالد محمد عبد الستار علي","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":25,"result":"ناجح"},{"seat":"33081","name":"خالد محمد كامل حميدو عبد البارى","school":"الثغر الرسمية لغات بنين","english_al":37.5,"lang2":35,"result":"ناجح"},{"seat":"33082","name":"زياد احمد عبد القادر احمد دغيدى","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":37.5,"result":"ناجح"},{"seat":"33083","name":"زياد اسلام جمال عبد البديع محمد رضوان","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":25.5,"result":"ناجح"},{"seat":"33084","name":"زياد حسام قباري محمد","school":"الثغر الرسمية لغات بنين","english_al":29.5,"lang2":25.5,"result":"ناجح"},{"seat":"33085","name":"زياد عادل خليل مصطفى ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":32.5,"lang2":23.5,"result":"ناجح"},{"seat":"33086","name":"زياد عمرو محمد مبروك","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":26.5,"result":"ناجح"},{"seat":"33087","name":"زياد هانى سعيد حسن","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":26,"result":"ناجح"},{"seat":"33088","name":"زياد هيثم بهاء الدين فؤاد","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":27,"result":"ناجح"},{"seat":"33089","name":"زين اسامه محمد سيد","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":30.5,"result":"ناجح"},{"seat":"33090","name":"سامر اسامة سعد حمودة","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":26,"result":"ناجح"},{"seat":"33091","name":"سيف الدين محمد زكريا محمد يونس","school":"الثغر الرسمية لغات بنين","english_al":29,"lang2":35,"result":"ناجح"},{"seat":"33092","name":"سيف حسن حسن محمد على صالح","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":34.5,"result":"ناجح"},{"seat":"33093","name":"سيف خالد محمد عبدالعزيز عبدالنبى","school":"الثغر الرسمية لغات بنين","english_al":49,"lang2":37,"result":"ناجح"},{"seat":"33094","name":"سيف سيد حسين ابراهيم شلال","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":38,"result":"ناجح"},{"seat":"33095","name":"سيف ياسر فتحى حسن رزيقه","school":"الثغر الرسمية لغات بنين","english_al":40.5,"lang2":29,"result":"ناجح"},{"seat":"33096","name":"صلاح عصام سعد بسيونى","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":21,"result":"ناجح"},{"seat":"33097","name":"عاصم رجب عبد الغني احمد ابو السعود","school":"الثغر الرسمية لغات بنين","english_al":32,"lang2":12,"result":"له دور ثان فرنسي"},{"seat":"33098","name":"عبد الحميد ابراهيم عبد الحميد محمد موسى","school":"الثغر الرسمية لغات بنين","english_al":19,"lang2":25,"result":"AL له دور ثان"},{"seat":"33099","name":"عبد الرحمن ابراهيم السيد حسن","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":28.5,"result":"ناجح"},{"seat":"33100","name":"عبد الرحمن احمد محمد احمد محمد","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":30.5,"result":"ناجح"},{"seat":"33101","name":"عبد الرحمن احمد محمد درويش","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":36,"result":"ناجح"},{"seat":"33102","name":"عبد الرحمن سمير عبد الله عطيه رضوان","school":"الثغر الرسمية لغات بنين","english_al":31.5,"lang2":31,"result":"ناجح"},{"seat":"33103","name":"عبد الرحمن صلاح زكى عبدالمولى","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":37,"result":"ناجح"},{"seat":"33104","name":"عبد الرحمن عماد عبد المنعم أحمد جاد علي","school":"الثغر الرسمية لغات بنين","english_al":19.5,"lang2":14,"result":"له دور ثان AL و فرنسي"},{"seat":"33105","name":"عبد الرحمن محمد احمد عبدالراضى","school":"الثغر الرسمية لغات بنين","english_al":33,"lang2":31,"result":"ناجح"},{"seat":"33106","name":"عبد الرحمن محمد عبد العزيز محمد سلامة","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":20.5,"result":"ناجح"},{"seat":"33107","name":"عبد الرحمن محمود عادل محمود أحمد","school":"الثغر الرسمية لغات بنين","english_al":29.5,"lang2":20,"result":"ناجح"},{"seat":"33108","name":"عبد الرحمن وائل مصطفى محمد صالح","school":"الثغر الرسمية لغات بنين","english_al":36,"lang2":22,"result":"ناجح"},{"seat":"33109","name":"عبد الله احمد محمد ممدوح","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":27,"result":"ناجح"},{"seat":"33110","name":"عبد الله عماد محمود محمود ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":49,"lang2":38.5,"result":"ناجح"},{"seat":"33111","name":"عبد الله محمد احمد مرسى","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":23,"result":"ناجح"},{"seat":"33112","name":"عبد المنعم متولى المتولى محمد","school":"الثغر الرسمية لغات بنين","english_al":31,"lang2":19,"result":"ناجح"},{"seat":"33113","name":"على ابوبكر على عبد النبى","school":"الثغر الرسمية لغات بنين","english_al":33,"lang2":32,"result":"ناجح"},{"seat":"33114","name":"على اشرف محمد عبد اللطيف","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":37,"result":"ناجح"},{"seat":"33115","name":"على الدين ايمن احمد جبريل","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":20.5,"result":"ناجح"},{"seat":"33116","name":"على امير انور محمد","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":27,"result":"ناجح"},{"seat":"33117","name":"على ايمن علي محمد على","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":34,"result":"ناجح"},{"seat":"33118","name":"على سعد رمضان احمد","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":24,"result":"ناجح"},{"seat":"33119","name":"على محمد السيد عبدالرحمن","school":"الثغر الرسمية لغات بنين","english_al":37.5,"lang2":23.5,"result":"ناجح"},{"seat":"33120","name":"على محمد رمضان على حسن علام","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":30,"result":"ناجح"},{"seat":"33121","name":"على محمد صلاح محمد","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":26,"result":"ناجح"},{"seat":"33122","name":"عمار طارق احمد سلامه","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":26,"result":"ناجح"},{"seat":"33123","name":"عمار محمد عبد المولى جزولى على","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":36.5,"result":"ناجح"},{"seat":"33124","name":"عمر احمد على حسن","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":32,"result":"ناجح"},{"seat":"33125","name":"عمر احمد علي علي احمد رشوان","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":34,"result":"ناجح"},{"seat":"33126","name":"عمر ايهاب فتحى محمد احمد","school":"الثغر الرسمية لغات بنين","english_al":34,"lang2":18.5,"result":"ناجح"},{"seat":"33127","name":"عمر حسام الدين مرسي مصطفي","school":"الثغر الرسمية لغات بنين","english_al":30,"lang2":19.5,"result":"ناجح"},{"seat":"33128","name":"عمر زكى راشد زكى","school":"الثغر الرسمية لغات بنين","english_al":40,"lang2":27,"result":"ناجح"},{"seat":"33129","name":"عمر سامى محمد ابراهيم عبد الرازق","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":25,"result":"ناجح"},{"seat":"33130","name":"عمر سمير عبد العظيم نصر مناع","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":30.5,"result":"ناجح"},{"seat":"33131","name":"عمر على نديم محمد امين عارف","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":33,"result":"ناجح"},{"seat":"33132","name":"عمر محمد احمد احمد عبد الله","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":35.5,"result":"ناجح"},{"seat":"33133","name":"عمر محمد جمال علي الشيخ","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":32.5,"result":"ناجح"},{"seat":"33134","name":"عمر محمد سعيد السيد احمد حسن","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":29.5,"result":"ناجح"},{"seat":"33135","name":"عمر محمد كمال الدين احمدعلى","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":29,"result":"ناجح"},{"seat":"33136","name":"عمر محمود السيد حسن ابوالعلا","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":27,"result":"ناجح"},{"seat":"33137","name":"عمرو اسلام العربى فتوح حجازى","school":"الثغر الرسمية لغات بنين","english_al":37,"lang2":29,"result":"ناجح"},{"seat":"33138","name":"عمرو خالد محمد محمد احمد قلقيله","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":27,"result":"ناجح"},{"seat":"33139","name":"عمرو سامى عبد العزيز عباس يوسف","school":"الثغر الرسمية لغات بنين","english_al":32,"lang2":31,"result":"ناجح"},{"seat":"33140","name":"فادى محمد فوزى محمود","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":32,"result":"ناجح"},{"seat":"33141","name":"فارس حسام حمدى السيد عبدالمنعم","school":"الثغر الرسمية لغات بنين","english_al":22,"lang2":7,"result":"له دور ثان AL و ألمانى"},{"seat":"33142","name":"فارس محمد سمير محمود على","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":29,"result":"ناجح"},{"seat":"33143","name":"فارس محمد فتحى حسن عمار","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":23.5,"result":"ناجح"},{"seat":"33144","name":"فارس محمود عبد الرازق محمود على","school":"الثغر الرسمية لغات بنين","english_al":28.5,"lang2":26,"result":"ناجح"},{"seat":"33145","name":"فارس وليد على حسن","school":"الثغر الرسمية لغات بنين","english_al":29.5,"lang2":28.5,"result":"ناجح"},{"seat":"33146","name":"فؤاد أحمد فؤاد علي محمد سرحان","school":"الثغر الرسمية لغات بنين","english_al":28.5,"lang2":21,"result":"ناجح"},{"seat":"33147","name":"كراس مينا شحاته عبدالراضى","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":31,"result":"ناجح"},{"seat":"33148","name":"كريم محمد قاسم مصطفى النمر","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":36,"result":"ناجح"},{"seat":"33149","name":"كمال الدين محمود محمد على محمد","school":"الثغر الرسمية لغات بنين","english_al":35,"lang2":27.5,"result":"ناجح"},{"seat":"33150","name":"لؤى احمد سعد النجيلى","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":22,"result":"ناجح"},{"seat":"33151","name":"مارشلينو هانى خميس ضيف","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":20,"result":"ناجح"},{"seat":"33152","name":"مارك صفوت صبرى عبدالجيد","school":"الثغر الرسمية لغات بنين","english_al":34,"lang2":28.5,"result":"ناجح"},{"seat":"33153","name":"مازن محمد مصطفى على ارباب","school":"الثغر الرسمية لغات بنين","english_al":28.5,"lang2":24.5,"result":"ناجح"},{"seat":"33154","name":"مازن محمود البدرى مغيث","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":26.5,"result":"ناجح"},{"seat":"33155","name":"مالك احمد عبد الرؤف السيد احمد عبد الله","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":29.5,"result":"ناجح"},{"seat":"33156","name":"مالك اسامة عبد المنعم عبد الشفيع","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":30,"result":"ناجح"},{"seat":"33157","name":"محمد ابراهيم عبد العزيز ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":26,"result":"ناجح"},{"seat":"33158","name":"محمد ابراهيم عبد المنعم محمد","school":"الثغر الرسمية لغات بنين","english_al":36,"lang2":26,"result":"ناجح"},{"seat":"33159","name":"محمد ابراهيم مصطفى ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":25.5,"result":"ناجح"},{"seat":"33160","name":"محمد احمد ابراهيم عبدالشفيع","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":31,"result":"ناجح"},{"seat":"33161","name":"محمد احمد جاد المولى سرور","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":22.5,"result":"ناجح"},{"seat":"33162","name":"محمد احمد عبد الراضى محمد على","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":19.5,"result":"ناجح"},{"seat":"33163","name":"محمد احمد فوزى شاكر المؤمن","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":22.5,"result":"ناجح"},{"seat":"33164","name":"محمد احمد محمد بسيونى","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":25.5,"result":"ناجح"},{"seat":"33165","name":"محمد احمد محمد سعد الدين","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":24.5,"result":"ناجح"},{"seat":"33166","name":"محمد احمد محمد فرج السبكى","school":"الثغر الرسمية لغات بنين","english_al":37,"lang2":30,"result":"ناجح"},{"seat":"33167","name":"محمد احمد محمد كمال محمد قطب الجمال","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":35,"result":"ناجح"},{"seat":"33168","name":"محمد احمد نسيم عبدالله","school":"الثغر الرسمية لغات بنين","english_al":29,"lang2":31.5,"result":"ناجح"},{"seat":"33169","name":"محمد اسلام محمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":34.5,"result":"ناجح"},{"seat":"33170","name":"محمد اشرف محمد عيد على الشيمى","school":"الثغر الرسمية لغات بنين","english_al":31,"lang2":27.5,"result":"ناجح"},{"seat":"33171","name":"محمد اشرف محمود محروس","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":25.5,"result":"ناجح"},{"seat":"33172","name":"محمد السيد احمد حافظ محمد","school":"الثغر الرسمية لغات بنين","english_al":32.5,"lang2":24,"result":"ناجح"},{"seat":"33173","name":"محمد السيد احمد محمود حسن","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":30,"result":"ناجح"},{"seat":"33174","name":"محمد الصافى جمعه ابراهيم العش","school":"الثغر الرسمية لغات بنين","english_al":25,"lang2":20.5,"result":"ناجح"},{"seat":"33175","name":"محمد ايمن عبد الرحمن ذكى عبد الرحمن","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":27.5,"result":"ناجح"},{"seat":"33176","name":"محمد أيمن عبد المنعم أمين الشربينى","school":"الثغر الرسمية لغات بنين","english_al":32,"lang2":28,"result":"ناجح"},{"seat":"33177","name":"محمد حسن محمد ابوزيد أحمد","school":"الثغر الرسمية لغات بنين","english_al":32,"lang2":34.5,"result":"ناجح"},{"seat":"33178","name":"محمد حمدى محمد حمدى الوكيل","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":28,"result":"ناجح"},{"seat":"33179","name":"محمد سعيد على عليوعلى","school":"الثغر الرسمية لغات بنين","english_al":38,"lang2":31,"result":"ناجح"},{"seat":"33180","name":"محمد عادل عبده احمد موسى","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":27.5,"result":"ناجح"},{"seat":"33181","name":"محمد عادل محمد يوسف السيد","school":"الثغر الرسمية لغات بنين","english_al":40,"lang2":36,"result":"ناجح"},{"seat":"33182","name":"محمد عبد الرحمن انور احمد عبد الرحمن الديب","school":"الثغر الرسمية لغات بنين","english_al":42.5,"lang2":38,"result":"ناجح"},{"seat":"33183","name":"محمد قدرى محمد الفرماوى الدسوقى","school":"الثغر الرسمية لغات بنين","english_al":20,"lang2":27.5,"result":"AL له دور ثان"},{"seat":"33184","name":"محمد محمد رمضان على حسن علام","school":"الثغر الرسمية لغات بنين","english_al":32.5,"lang2":29,"result":"ناجح"},{"seat":"33185","name":"محمد محمود حلمى جابر سيد احمد","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":39,"result":"ناجح"},{"seat":"33186","name":"محمد مصطفي محمد عجمي على","school":"الثغر الرسمية لغات بنين","english_al":21.5,"lang2":13,"result":"له دور ثان AL و ألمانى"},{"seat":"33187","name":"محمد هيثم خيرى حسين حسين لاشين","school":"الثغر الرسمية لغات بنين","english_al":30.5,"lang2":28.5,"result":"ناجح"},{"seat":"33188","name":"محمود شريف محمود ابراهيم يوسف","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":20,"result":"ناجح"},{"seat":"33189","name":"محمود محمد ابوزيد محمود على","school":"الثغر الرسمية لغات بنين","english_al":40,"lang2":29.5,"result":"ناجح"},{"seat":"33190","name":"محمود محمد محمود حسن حموده","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":32,"result":"ناجح"},{"seat":"33191","name":"محمود مصطفى محمود السيد احمد سليم","school":"الثغر الرسمية لغات بنين","english_al":37,"lang2":36.5,"result":"ناجح"},{"seat":"33192","name":"مرقس جرجس ابراهيم مكرم عبد النور","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":33.5,"result":"ناجح"},{"seat":"33193","name":"مروان ابراهيم الدسوقي ناجي","school":"الثغر الرسمية لغات بنين","english_al":36,"lang2":28.5,"result":"ناجح"},{"seat":"33194","name":"مروان محمد عبد الرحمن جاد محمد","school":"الثغر الرسمية لغات بنين","english_al":26.5,"lang2":16.5,"result":"ناجح"},{"seat":"33195","name":"مصطفى احمد سعيد ابراهيم عبد النبى","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":20,"result":"ناجح"},{"seat":"33196","name":"مصطفى ايمن فاروق عبد المقصود النجار","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":18.5,"result":"ناجح"},{"seat":"33197","name":"مصطفى محمد السيد احمد جابر","school":"الثغر الرسمية لغات بنين","english_al":40.5,"lang2":30.5,"result":"ناجح"},{"seat":"33198","name":"مصطفى محمد مصطفى عبد السلام صالح","school":"الثغر الرسمية لغات بنين","english_al":34.5,"lang2":21.5,"result":"ناجح"},{"seat":"33199","name":"معاذ احمد السيد ميزار","school":"الثغر الرسمية لغات بنين","english_al":45.5,"lang2":26,"result":"ناجح"},{"seat":"33200","name":"معاذ محمد جمال عبد الباقى مصطفى","school":"الثغر الرسمية لغات بنين","english_al":41.5,"lang2":27,"result":"ناجح"},{"seat":"33201","name":"معتصم احمد المعتصم بالله محمد عبد الحميد","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":26.5,"result":"ناجح"},{"seat":"33202","name":"معتصم بالله محمد رضوان مرسى السيد","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":24,"result":"ناجح"},{"seat":"33203","name":"مهاب محمد رمضان توفيق","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":28,"result":"ناجح"},{"seat":"33204","name":"مهند احمد سيد محمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":32,"result":"ناجح"},{"seat":"33205","name":"مهند حامد عبد الرؤوف عبد القادر","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":25,"result":"ناجح"},{"seat":"33206","name":"مهند مصطفى محمود محمد مدنى","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":27.5,"result":"ناجح"},{"seat":"33207","name":"موسى ملاك موسى اسكندر خليل","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":36,"result":"ناجح"},{"seat":"33208","name":"نور الدين سامح محمد احمد رشوان","school":"الثغر الرسمية لغات بنين","english_al":28.5,"lang2":17.5,"result":"ناجح"},{"seat":"33209","name":"نور الدين محمد عبد المنصف على مصطفى","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":31,"result":"ناجح"},{"seat":"33210","name":"نور الدين محمود سعيد عبد اللطيف سليم","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":30.5,"result":"ناجح"},{"seat":"33211","name":"نور السيد صديق محمد احمد","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":31,"result":"ناجح"},{"seat":"33212","name":"نور ياسر رجب اسماعيل","school":"الثغر الرسمية لغات بنين","english_al":34,"lang2":26.5,"result":"ناجح"},{"seat":"33213","name":"هشام صلاح فاروق محمد أمين هلال","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":37,"result":"ناجح"},{"seat":"33214","name":"ياسين احمد فتحى السعيد الجوهرى","school":"الثغر الرسمية لغات بنين","english_al":37,"lang2":28,"result":"ناجح"},{"seat":"33215","name":"ياسين اسلام محمود نبيل السيد محمود احمد","school":"الثغر الرسمية لغات بنين","english_al":39.5,"lang2":32.5,"result":"ناجح"},{"seat":"33216","name":"ياسين اشرف عبد الظاهر محمد","school":"الثغر الرسمية لغات بنين","english_al":47,"lang2":30.5,"result":"ناجح"},{"seat":"33217","name":"ياسين ايمن محمد محمد محمود","school":"الثغر الرسمية لغات بنين","english_al":40,"lang2":28.5,"result":"ناجح"},{"seat":"33218","name":"ياسين باسم عبد الحميد محمد","school":"الثغر الرسمية لغات بنين","english_al":36,"lang2":22.5,"result":"ناجح"},{"seat":"33219","name":"ياسين حمدى محمد حمدى الوكيل","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":32,"result":"ناجح"},{"seat":"33220","name":"ياسين خالد محمد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":44.5,"lang2":35.5,"result":"ناجح"},{"seat":"33221","name":"ياسين علاء عبد الشكور محمد عبد الله","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":39,"result":"ناجح"},{"seat":"33222","name":"ياسين عمرو عبد المعطى محمد","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":37,"result":"ناجح"},{"seat":"33223","name":"ياسين محمد ابراهيم رجب محمد","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":39.5,"result":"ناجح"},{"seat":"33224","name":"ياسين محمد احمد محمود احمد","school":"الثغر الرسمية لغات بنين","english_al":37.5,"lang2":32,"result":"ناجح"},{"seat":"33225","name":"ياسين محمد حسين السيد","school":"الثغر الرسمية لغات بنين","english_al":31,"lang2":34,"result":"ناجح"},{"seat":"33226","name":"ياسين محمد سعد احمد","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":32,"result":"ناجح"},{"seat":"33227","name":"ياسين محمد فهمى ابوالخير","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":30.5,"result":"ناجح"},{"seat":"33228","name":"ياسين محمد محمد عبد الله حسن","school":"الثغر الرسمية لغات بنين","english_al":46,"lang2":38,"result":"ناجح"},{"seat":"33229","name":"ياسين محمد محمود سعد بعلول","school":"الثغر الرسمية لغات بنين","english_al":18.5,"lang2":28,"result":"AL له دور ثان"},{"seat":"33230","name":"ياسين ياسر السيد عبد الصمد غالى","school":"الثغر الرسمية لغات بنين","english_al":28,"lang2":29.5,"result":"ناجح"},{"seat":"33231","name":"يحيى سعيد غريب عمر احمد","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":39.5,"result":"ناجح"},{"seat":"33232","name":"يحيى محمد ابراهيم عيسي حسانين","school":"الثغر الرسمية لغات بنين","english_al":38.5,"lang2":36,"result":"ناجح"},{"seat":"33233","name":"يحيى محمد البيومى سيد احمد","school":"الثغر الرسمية لغات بنين","english_al":25.5,"lang2":35.5,"result":"ناجح"},{"seat":"33234","name":"يس رامي السيد ابراهيم رزق","school":"الثغر الرسمية لغات بنين","english_al":31.5,"lang2":30,"result":"ناجح"},{"seat":"33235","name":"يس محمد ياقوت عبد العزيز","school":"الثغر الرسمية لغات بنين","english_al":31.5,"lang2":37,"result":"ناجح"},{"seat":"33236","name":"يوسف ابراهيم جبريل مهنى على عبد الرحمن","school":"الثغر الرسمية لغات بنين","english_al":46.5,"lang2":40,"result":"ناجح"},{"seat":"33237","name":"يوسف ابراهيم عطية فراج احمد","school":"الثغر الرسمية لغات بنين","english_al":29,"lang2":26.5,"result":"ناجح"},{"seat":"33238","name":"يوسف ابراهيم يوسف محمد عبد الباقى","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":37,"result":"ناجح"},{"seat":"33239","name":"يوسف احمد شحات صالح على","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":30.5,"result":"ناجح"},{"seat":"33240","name":"يوسف احمد فتحي جمعة محمد","school":"الثغر الرسمية لغات بنين","english_al":37.5,"lang2":29,"result":"ناجح"},{"seat":"33241","name":"يوسف السيد كمال السيد ابراهيم","school":"الثغر الرسمية لغات بنين","english_al":44,"lang2":35,"result":"ناجح"},{"seat":"33242","name":"يوسف السيد مصطفى السيد ابو السعود","school":"الثغر الرسمية لغات بنين","english_al":43.5,"lang2":36,"result":"ناجح"},{"seat":"33243","name":"يوسف السيد يوسف رمضان احمد","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":39,"result":"ناجح"},{"seat":"33244","name":"يوسف العربى سعد عبد العال محمد","school":"الثغر الرسمية لغات بنين","english_al":43,"lang2":36.5,"result":"ناجح"},{"seat":"33245","name":"يوسف سعد ابراهيم الدسوقي","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":39,"result":"ناجح"},{"seat":"33246","name":"يوسف سيد احمد عثمان احمد","school":"الثغر الرسمية لغات بنين","english_al":30.5,"lang2":33,"result":"ناجح"},{"seat":"33247","name":"يوسف محمد احمد حلمي ابو اليزيد","school":"الثغر الرسمية لغات بنين","english_al":37.5,"lang2":36.5,"result":"ناجح"},{"seat":"33248","name":"يوسف محمد السيد احمد عبد ربه","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":37,"result":"ناجح"},{"seat":"33249","name":"يوسف محمد حسن محمد","school":"الثغر الرسمية لغات بنين","english_al":45,"lang2":40,"result":"ناجح"},{"seat":"33250","name":"يوسف محمد حمدى محمد جلال","school":"الثغر الرسمية لغات بنين","english_al":39,"lang2":33.5,"result":"ناجح"},{"seat":"33251","name":"يوسف محمد على رزق على","school":"الثغر الرسمية لغات بنين","english_al":42,"lang2":37.5,"result":"ناجح"},{"seat":"33252","name":"يوسف وليد وفيق عز الدين ابو سمره","school":"الثغر الرسمية لغات بنين","english_al":33.5,"lang2":36.5,"result":"ناجح"},{"seat":"33253","name":"يوسف يسري مفرح علي سيد احمد الخولي","school":"الثغر الرسمية لغات بنين","english_al":41,"lang2":37.5,"result":"ناجح"},{"seat":"36739","name":"عبد الرحمن احمد احمد محمد شيحه","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":37,"result":"ناجح"},{"seat":"36746","name":"عادل محمود عادل محمود احمد","school":"الثغر الرسمية لغات بنين","english_al":36.5,"lang2":34.5,"result":"ناجح"}];
+
+// Build lookup map
+const lookup = {};
+students.forEach(s => { lookup[s.seat] = s; });
+
+// Stats
+const total = students.length;
+const pass = students.filter(s => s.result === 'ناجح').length;
+const fail = total - pass;
+
+document.getElementById('statsRow').innerHTML = `
+  <div class="stat-badge">إجمالي الطلاب: <span>${total}</span></div>
+  <div class="stat-badge">ناجح: <span style="color:#34d399">${pass}</span></div>
+  <div class="stat-badge">له دور ثان: <span style="color:#f87171">${fail}</span></div>
+`;
+
+function isPass(result) {
+  return result === 'ناجح';
+}
+
+function getResultIcon(result) {
+  if (result === 'ناجح') return '🎉';
+  return '📋';
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML = '';
+  const colors = ['#f9d423','#ff6b35','#34d399','#667eea','#f472b6','#60a5fa','#a78bfa'];
+  for (let i = 0; i < 80; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (Math.random() * 8 + 6) + 'px';
+    el.style.height = (Math.random() * 8 + 6) + 'px';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    el.style.animationDelay = (Math.random() * 1.5) + 's';
+    container.appendChild(el);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+function searchResult() {
+  const input = document.getElementById('seatInput').value.trim();
+  const card = document.getElementById('resultCard');
+  const hint = document.getElementById('hintText');
+
+  if (!input) {
+    document.getElementById('seatInput').focus();
+    return;
+  }
+
+  const student = lookup[input];
+  card.style.display = 'block';
+  hint.style.display = 'none';
+
+  if (!student) {
+    card.className = 'result-card not-found';
+    document.getElementById('resultEmoji').textContent = '🔍';
+    document.getElementById('resultStatus').className = 'result-status not-found';
+    document.getElementById('resultStatus').textContent = 'رقم الجلوس غير موجود';
+    document.getElementById('infoGrid').innerHTML = `
+      <div class="info-item full-width">
+        <div class="label">تحقق من رقم الجلوس وأعد المحاولة</div>
+        <div class="value">رقم الجلوس <strong>${input}</strong> غير مسجل في هذه النتيجة</div>
+      </div>
+    `;
+    return;
+  }
+
+  const pass = isPass(student.result);
+  card.className = 'result-card ' + (pass ? 'success' : 'fail');
+  document.getElementById('resultEmoji').textContent = getResultIcon(student.result);
+  document.getElementById('resultStatus').className = 'result-status ' + (pass ? 'success' : 'fail');
+  document.getElementById('resultStatus').textContent = student.result;
+
+  const enPct = Math.round((student.english_al / 50) * 100);
+  const l2Max = 40;
+  const l2Pct = Math.round((student.lang2 / l2Max) * 100);
+
+  document.getElementById('infoGrid').innerHTML = `
+    <div class="info-item full-width">
+      <div class="label">🎓 اسم الطالب</div>
+      <div class="value" style="font-size:20px">${student.name}</div>
+    </div>
+    <div class="info-item">
+      <div class="label">🏫 المدرسة</div>
+      <div class="value" style="font-size:14px">${student.school}</div>
+    </div>
+    <div class="info-item">
+      <div class="label">🪑 رقم الجلوس</div>
+      <div class="value big">${student.seat}</div>
+    </div>
+    <div class="info-item">
+      <div class="label">📘 إنجليزي AL (من 50)</div>
+      <div class="value big">${student.english_al}</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar"><div class="score-bar-fill en" style="width:${enPct}%"></div></div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="label">📗 لغة ثانية (من 40)</div>
+      <div class="value big">${student.lang2}</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar"><div class="score-bar-fill l2" style="width:${l2Pct}%"></div></div>
+      </div>
+    </div>
+    <div class="info-item full-width" style="background:${pass ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)'}; border-color:${pass ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}">
+      <div class="label">النتيجة النهائية</div>
+      <div class="value" style="font-size:22px; color:${pass ? '#34d399' : '#f87171'}">${student.result}</div>
+    </div>
+  `;
+
+  if (pass) launchConfetti();
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
