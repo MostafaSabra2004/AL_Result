@@ -387,7 +387,7 @@
              onkeydown="if(event.key==='Enter') searchResult()" />
       <button class="search-btn" onclick="searchResult()">🔎 بحث</button>
     </div>
-    <div class="stats-row" id="statsRow"></div>
+
   </div>
 
   <!-- Result -->
@@ -414,16 +414,7 @@ const students = [{"seat":"33001","name":"ابانوب عطية سمير عطي�
 const lookup = {};
 students.forEach(s => { lookup[s.seat] = s; });
 
-// Stats
-const total = students.length;
-const pass = students.filter(s => s.result === 'ناجح').length;
-const fail = total - pass;
 
-document.getElementById('statsRow').innerHTML = `
-  <div class="stat-badge">إجمالي الطلاب: <span>${total}</span></div>
-  <div class="stat-badge">ناجح: <span style="color:#34d399">${pass}</span></div>
-  <div class="stat-badge">له دور ثان: <span style="color:#f87171">${fail}</span></div>
-`;
 
 function isPass(result) {
   return result === 'ناجح';
